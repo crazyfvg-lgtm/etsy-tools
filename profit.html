@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kept: what your Etsy shop really earned</title>
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#12231c;--soft:#566a61;--line:#d9e3de;--green:#0a6a4a;--green2:#dff1e8;--red:#b93a26;--red2:#fbe7e3;--amber:#d9952b;--blue:#4a74b8;--grey:#93a39b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.safe{font-size:14px;color:var(--soft);text-align:right}
+h1{font-size:clamp(34px,6.4vw,62px);line-height:1.04;letter-spacing:-.035em;margin:34px 0 16px;max-width:15ch;text-wrap:balance}
+.lead{font-size:19px;color:var(--soft);max-width:56ch;margin:0 0 26px}
+h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:2px solid var(--green);background:var(--green);color:#fff;border-radius:12px;padding:14px 22px;cursor:pointer;min-height:52px}
+.btn.alt{background:transparent;color:var(--green)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.drop{border:2px dashed #b6c8bf;border-radius:18px;padding:26px;background:var(--card);margin-bottom:18px}
+.drop.over{border-color:var(--green);background:var(--green2)}
+.hint{font-size:15px;color:var(--soft);margin:14px 0 0}
+#msg{margin:14px 0 0;font-weight:600;color:var(--red)}
+#msg:empty{display:none}
+section{margin:44px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.tag{display:inline-block;background:var(--amber);color:#241800;font-weight:700;font-size:14px;border-radius:8px;padding:4px 10px;margin-bottom:14px}
+.big{font-size:clamp(44px,9vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;color:var(--green)}
+.big.neg,.neg{color:var(--red)}
+.sub{font-size:18px;color:var(--soft);margin:10px 0 24px}
+.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;gap:2px;background:var(--bg)}
+.bar i{display:block;min-width:3px}
+.legend{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 26px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.dot{width:13px;height:13px;border-radius:4px;flex:none}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th{font-size:14px;color:var(--soft);font-weight:600;text-align:right;padding:8px;white-space:nowrap}
+td{padding:12px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:150px;padding-left:0}
+td:last-child{font-weight:800;padding-right:0}th:last-child{padding-right:0}
+.loss td{background:var(--red2)}.loss td:first-child{padding-left:10px}.loss td:last-child{padding-right:10px}
+input{font:inherit;border:1px solid #a9bab1;border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);width:100%}
+td input{width:88px;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+label{font-size:15px;font-weight:600;display:grid;gap:6px}
+.price{background:var(--green);color:#fff;border-radius:16px;padding:28px}
+.price strong{display:block;font-size:56px;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card,.drop{padding:20px}.btn{width:100%}.safe{max-width:17ch}
+table,tbody,tr,td{display:block}thead{display:none}tr{border-top:1px solid var(--line);padding:14px 0}tr.loss{background:var(--red2);padding:14px;border-radius:12px}
+td,td:first-child,td:last-child,.loss td:first-child,.loss td:last-child{border:0;padding:4px 0;display:flex;justify-content:space-between;align-items:center;white-space:normal;text-align:left;background:none}
+td:first-child{font-weight:700}td[data-l]::before{content:attr(data-l);color:var(--soft);font-weight:400}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Kept</div><div class="safe">Your file never leaves this device</div></header>
+
+<h1>See what your Etsy shop really earned</h1>
+<p class="lead">Drop in your monthly statement. See your profit after fees, ads and refunds, and which products lose money. No shop login needed.</p>
+
+<div class="drop" id="drop">
+  <div class="btns">
+    <button class="btn" id="pick" type="button">Choose statement CSV</button>
+    <button class="btn alt" id="sample" type="button">Try with sample data</button>
+  </div>
+  <input type="file" id="file" accept=".csv,text/csv" hidden>
+  <p class="hint">In Etsy: Shop Manager → Finances → Monthly statements → pick a month → download the CSV.</p>
+  <p id="msg" role="alert"></p>
+</div>
+
+<div id="out" hidden>
+<section class="card">
+  <span class="tag" id="tag" hidden>Sample data, not a real shop</span>
+  <h2>You kept</h2>
+  <div class="big" id="profit"></div>
+  <p class="sub" id="sub"></p>
+  <div class="bar" id="bar" aria-hidden="true"></div>
+  <ul class="legend" id="legend"></ul>
+</section>
+
+<section class="card">
+  <h2>Profit by product</h2>
+  <p class="hint" style="margin-top:4px">Type what one item costs you (materials, printing, postage you pay outside Etsy). Profit updates as you type.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Product</th><th>Sales</th><th>Revenue</th><th>Order fees</th><th>Cost per item</th><th>Profit</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <p class="hint" id="shared"></p>
+</section>
+</div>
+
+<section class="card">
+  <div class="grid">
+    <div>
+      <h2>What should I charge?</h2>
+      <div class="fields">
+        <label>Item cost, $<input id="c1" type="number" min="0" step="0.5" value="8" inputmode="decimal"></label>
+        <label>Postage you pay, $<input id="c2" type="number" min="0" step="0.5" value="4" inputmode="decimal"></label>
+        <label>Profit you want, $<input id="c3" type="number" min="0" step="0.5" value="10" inputmode="decimal"></label>
+        <label>Offsite Ads fee, %<input id="c4" type="number" min="0" max="50" step="1" value="0" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div class="price">Charge at least<strong id="ans"></strong><span id="ansnote"></span></div>
+  </div>
+  <p class="hint">US fees used: 6.5% transaction, 3% + $0.25 payment processing, $0.20 listing. Assumes free shipping and leaves out sales tax. Other countries pay different processing fees.</p>
+</section>
+
+<section>
+  <details><summary>How the numbers are worked out</summary>
+  <p>Revenue is what buyers paid, minus the sales tax Etsy collects. Order fees and refunds are matched to each order. When one order has several products, they are shared by product price. Listing fees, Etsy Ads and labels without an order number are shown as shop costs. Bank deposits are ignored, because they are your own money moving.</p></details>
+</section>
+
+<p style="margin-top:32px">Also free: <a style="color:var(--green,#0a6a4a);font-weight:700" href="pins.html">turn one product photo into ten Pinterest pins</a></p>
+<footer>The term “Etsy” is a trademark of Etsy, Inc. This tool is not endorsed or certified by Etsy. Estimates only, not tax or accounting advice.</footer>
+</div>
+
+<script>
+/*CORE*/
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);if(r.some(x=>x.trim()))R.push(r);r=[];f=''}else f+=c}r.push(f);if(r.some(x=>x.trim()))R.push(r);return R}
+function money(s){s=String(s||'').replace(/\u2212/g,'-');let n=s.replace(/[^\d.,]/g,'');if(!n)return 0;const c=n.lastIndexOf(','),d=n.lastIndexOf('.');if(c>d&&n.length-c-1===2)n=n.replace(/\./g,'').replace(',','.');else n=n.replace(/,/g,'');const v=parseFloat(n)||0;return /-|\(/.test(s)?-v:v}
+function analyze(text){
+  const R=parseCSV(text);if(R.length<2)throw Error('empty');
+  const h=R[0].map(x=>x.trim().toLowerCase()),ix=n=>h.indexOf(n);
+  const I={type:ix('type'),title:ix('title'),info:ix('info'),cur:ix('currency'),amt:ix('amount'),fee:ix('fees & taxes'),net:ix('net')};
+  if(I.type<0||I.title<0||I.amt<0||I.fee<0)throw Error('columns');
+  const T={revenue:0,refunds:0,orderFees:0,ads:0,labels:0,shop:0},O={},curs=new Set();let unknown=0;
+  const ord=id=>O[id]||(O[id]={rev:0,fees:0,ref:0,items:[]});
+  for(const r of R.slice(1)){
+    const type=(r[I.type]||'').trim().toLowerCase(),title=(r[I.title]||'').trim(),info=I.info<0?'':(r[I.info]||'');
+    if(type==='deposit'||type==='payment')continue;
+    if(I.cur>=0&&r[I.cur])curs.add(r[I.cur].trim());
+    const v=money(r[I.amt])+money(r[I.fee]);
+    const m=(title+' '+info).match(/order\s*#?\s*:?\s*(\d+)/i),o=m?ord(m[1]):null;
+    const tf=title.match(/^transaction fee:\s*(.+)$/i);
+    if(type==='sale'){const a=money(r[I.amt]),f=money(r[I.fee]);T.revenue+=a;T.orderFees+=f;if(o){o.rev+=a;o.fees+=f}}
+    else if(type==='tax'){T.revenue+=v;if(o)o.rev+=v}
+    else if(type==='refund'){T.refunds+=v;if(o)o.ref+=v}
+    else if(type==='marketing'||/\bads?\b/i.test(title)){T.ads+=v;if(o)o.fees+=v}
+    else if(type==='shipping'||/label/i.test(title)){T.labels+=v;if(o)o.fees+=v}
+    else if(type==='fee'||type==='vat'||type==='buyer fee'){
+      if(o){T.orderFees+=v;o.fees+=v;if(tf&&!/^shipping$/i.test(tf[1])&&v<0)o.items.push({name:tf[1],w:-v})}
+      else T.shop+=v}
+    else{unknown++;T.shop+=v}
+  }
+  const P={};let loose=0;
+  for(const id in O){const o=O[id],w=o.items.reduce((s,x)=>s+x.w,0);
+    if(!w){loose+=o.rev+o.fees+o.ref;continue}
+    for(const x of o.items){const p=P[x.name]||(P[x.name]={name:x.name,units:0,rev:0,fees:0,cost:0}),k=x.w/w;p.units++;p.rev+=(o.rev+o.ref)*k;p.fees+=o.fees*k}}
+  if(curs.size>1)throw Error('currency');
+  return{T,products:Object.values(P),loose,unknown,currency:[...curs][0]||'USD',orders:Object.keys(O).length}
+}
+function totals(d){const costs=d.products.reduce((s,p)=>s+p.units*p.cost,0),t=d.T;return{costs,profit:t.revenue+t.refunds+t.orderFees+t.ads+t.labels+t.shop-costs}}
+function priceFor(c,s,w,ad){const k=1-.065-.03-ad/100;return k>0?Math.ceil((c+s+w+.45)/k*100-1e-9)/100:NaN}
+function sampleCSV(){
+  const it=[['Stoneware Mug, Speckled',34,22],['Linen Tea Towel',18,14],['Printed Tote Bag',16,17],['Digital Meal Planner',7,19]];
+  const L=['Date,Type,Title,Info,Currency,Amount,Fees & Taxes,Net'],m=x=>(x<0?'-$':'$')+Math.abs(x).toFixed(2),r2=x=>Math.round(x*100)/100;
+  const row=(ty,ti,inf,a,f)=>L.push(['"November 12, 2026"',ty,'"'+ti+'"','"'+inf+'"','USD',a?m(a):'--',f?m(f):'--',m(r2(a+f))].join(','));
+  let n=5001;
+  it.forEach(([name,p,q],k)=>{for(let i=0;i<q;i++){const id='Order #'+n++,tax=r2(p*.07),tot=r2(p+tax);
+    row('Sale','Payment for '+id,'',tot,0);row('Tax','Sales tax paid by buyer',id,0,-tax);
+    row('Fee','Transaction fee: '+name,id,0,-r2(p*.065));row('Fee','Processing fee',id,0,-r2(tot*.03+.25));
+    if(k===2&&i<7)row('Marketing','Offsite Ads fee',id,0,-r2(p*.15));
+    if(k===0&&i===3)row('Refund','Refund for '+id,'',-tot,0)}});
+  for(let i=0;i<36;i++)row('Fee','Listing fee','Listing #'+(900+i),0,-.2);
+  row('Marketing','Etsy Ads','',0,-62);row('Deposit','$900.00 sent to your bank account','',0,0);
+  return L.join('\n')}
+/*END*/
+const $=i=>document.getElementById(i);let D=null;
+const fmt=x=>{try{return new Intl.NumberFormat('en-US',{style:'currency',currency:D?D.currency:'USD'}).format(Math.abs(x)<.005?0:x)}catch(e){return x.toFixed(2)}};
+const usd=x=>'$'+x.toFixed(2);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function top_(){
+  const z=totals(D),t=D.T;$('profit').textContent=fmt(z.profit);$('profit').classList.toggle('neg',z.profit<0);
+  $('sub').textContent=t.revenue>0?`from ${fmt(t.revenue)} in sales. That is ${Math.round(z.profit/t.revenue*100)} cents of every dollar.`:'No sales found in this file.';
+  if(t.revenue>0&&D.currency!=='USD')$('sub').textContent=`from ${fmt(t.revenue)} in sales, or ${Math.round(z.profit/t.revenue*100)}%.`;
+  const parts=[['Kept',Math.max(z.profit,0),'var(--green)'],['Order fees',-t.orderFees,'var(--amber)'],['Ads',-t.ads,'var(--blue)'],['Item costs',z.costs,'var(--grey)'],['Refunds',-t.refunds,'var(--red)'],['Labels',-t.labels,'#7b5ea7'],['Listing and other fees',-t.shop,'#5b4a35']].filter(p=>p[1]>.004);
+  $('bar').replaceChildren(...parts.map(p=>{const i=el('i');i.style.cssText=`flex:${p[1]} 0 0;background:${p[2]}`;return i}));
+  $('legend').replaceChildren(...parts.map(p=>{const l=el('li'),d=el('span','dot');d.style.background=p[2];l.append(d,el('span','',p[0]),el('b','',fmt(p[1])));return l}));
+}
+function show(d,isSample){
+  D=d;$('out').hidden=false;$('tag').hidden=!isSample;$('msg').textContent=d.unknown?`${d.unknown} rows had a type this page does not know. They are counted as other fees.`:'';
+  top_();
+  $('rows').replaceChildren(...d.products.sort((a,b)=>b.rev-a.rev).map(p=>{
+    const tr=el('tr'),pr=el('td');pr.dataset.l='Profit';
+    const cell=(l,x)=>{const c=el('td','',x);c.dataset.l=l;return c};
+    const inp=el('input');inp.type='number';inp.min=0;inp.step=.5;inp.value=p.cost;inp.inputMode='decimal';inp.setAttribute('aria-label','Cost per item for '+p.name);
+    const c=el('td');c.dataset.l='Cost per item';c.append(inp);
+    const upd=()=>{const v=p.rev+p.fees-p.units*p.cost;pr.textContent=fmt(v);pr.className=v<0?'neg':'';tr.className=v<0?'loss':''};
+    inp.oninput=()=>{p.cost=Math.max(0,parseFloat(inp.value)||0);upd();top_()};
+    tr.append(el('td','',p.name),cell('Sales',p.units),cell('Revenue',fmt(p.rev)),cell('Order fees',fmt(p.fees)),c,pr);upd();return tr}));
+  const un=d.T.revenue+d.T.refunds+d.T.orderFees+d.T.ads+d.T.labels+d.T.shop-d.products.reduce((s,p)=>s+p.rev+p.fees,0);
+  $('shared').textContent=Math.abs(un)>.004?`Shop costs not tied to one product: ${fmt(un)}. They are already taken off your total above.`:'';
+}
+async function load(f){try{show(analyze(await f.text()),false);$('out').scrollIntoView({behavior:'smooth'})}
+  catch(e){$('out').hidden=true;$('msg').textContent=e.message==='currency'?'This file mixes currencies. Please use a statement in one currency.':'This does not look like an Etsy monthly statement. It needs the columns Type, Title, Amount and Fees & Taxes.'}}
+function sample(){const d=analyze(sampleCSV()),c={'Stoneware Mug, Speckled':12,'Linen Tea Towel':7,'Printed Tote Bag':13.5,'Digital Meal Planner':0};d.products.forEach(p=>p.cost=c[p.name]);show(d,true)}
+$('pick').onclick=()=>$('file').click();$('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''};
+$('sample').onclick=()=>{sample();$('out').scrollIntoView({behavior:'smooth'})};
+const dz=$('drop');['dragover','dragleave','drop'].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.toggle('over',v==='dragover');if(v==='drop'&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])}));
+function calc(){const v=['c1','c2','c3','c4'].map(i=>Math.max(0,parseFloat($(i).value)||0)),p=priceFor(...v);$('ans').textContent=isNaN(p)?'n/a':usd(p);$('ansnote').textContent=isNaN(p)?'Fees are higher than the price.':`Etsy takes ${usd(p-v[0]-v[1]-v[2])} of it`}
+['c1','c2','c3','c4'].forEach(i=>$(i).oninput=calc);calc();
+if(location.hash==='#sample')sample();
+</script>
+</body>
+</html>
